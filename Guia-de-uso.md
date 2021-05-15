@@ -12,14 +12,15 @@ Alguns funciones básicas estan asignadas de manera predefinida a ciertas teclas
 
 SINCENTRO organiza los trazos en capas diferentes (por defecto son 9 pero este número puede modificarse en el código para tener mas o menos capas, en el archivo [Parametros.js](https://github.com/codeanticode/sincentro/blob/main/snctr_web/Parametros.js)). Las capas se pueden seleccionar con las teclas numerales de 1 a 9, este mapeo se puede configurar cambiando los valores en la lista [teclasSeleccionUnaCapa](https://github.com/codeanticode/sincentro/blob/main/snctr_web/Estado.js#L9).
 
-Una capa puede ser ocultada temporariamente, esto se logra presionando una de las teclas en la lista [teclasOcultarUnaCapa](https://github.com/codeanticode/sincentro/blob/main/snctr_web/Estado.js#L12) para ocultar la capa correspondiente. Para mostrar la capa, hay que presionar la tecla de selección correspondiente.
+Una capa puede ser ocultada temporariamente, esto se logra presionando una de las teclas en la lista [teclasOcultarUnaCapa](https://github.com/codeanticode/sincentro/blob/main/snctr_web/Estado.js#L12) para ocultar la capa correspondiente. Por defecto, estas teclas son !, @, #, $, etc., es decir la versión en mayúscula de la tecla numeral correspondiente. Para mostrar la capa, hay que presionar la tecla de selección indicada previamente.
+
+También es posible seleccionar todas las capas para aplicar una operacion global como puede ser borrar todos los trazos, y tambien ocultar todas las capas a la vez. Por defecto, esto se logra con las teclas 0 y ), respectivamente, aunque puede ser modificado en el código, [aquí](https://github.com/codeanticode/sincentro/blob/main/snctr_web/Estado.js#L10) y [aquí](https://github.com/codeanticode/sincentro/blob/main/snctr_web/Estado.js#L13).
 
 ## Pinceles
 
 Dependiendo de cuantos pinceles estén implementados en el código y como este configurado su mapeo de teclado, se los podrá acceder con una o varias teclas. Para cada pincel, las teclas que permiten seleccionarlo estan especificadas cuando se construye el objeto del pincel, en la función [cargarPinceles](https://github.com/codeanticode/sincentro/blob/main/snctr_web/Pinceles.js#L4).
 
-## Colores de pincel
+## Colores de pincel y de fondo
 
-
-## Colores de fondo
+Los colores que se aplian para cada pincel y el lienzo de fondo de la pantalla estan configurados en el archivo [Colores.js](https://github.com/codeanticode/sincentro/blob/main/snctr_web/Colores.js). En la función [cargarPinceles](https://github.com/codeanticode/sincentro/blob/main/snctr_web/Colores.js#L17) se puede ver que el color de cada pincel se expresa en el formato de [valor hexadecimal](https://www.w3schools.com/colors/colors_hexadecimal.asp) que es utilizado comunmente en la web. Nuevos colores pueden ser incorporados en el código simplemente con el agregado de un nuevo objeto representando el color deseado.
 
