@@ -95,6 +95,13 @@ PincelAnimado.prototype = {
 
 hay una variable llamada offset que se inicializa con un valor random entre 0 y 10. Este offset se usa para generar variabilidad en la animacion del tamaño del círculo que se usa para dibujar el último toque del trazo. Como cada trazo tiene su propio pincel, el valor de offset es diferente para cada trazo, con los círculos son animados con desfasaje para evitar una animación uniforme.
 
+## Exprimentando con nuevos pinceles
+
+Se puede usar tanto Processing como p5.js (u otras herramientas de programación) para crear nuevos pinceles que luego de puedan incorporar a SINCENTRO. El siguiente bosquejo de ejemplo en el editor online de p5.js:
+
+https://editor.p5js.org/codeanticode/sketches/EEURt9RtI
+
+replica la estructura de dibujo de pincel en SINCENTRO, incluyendo la animación de repetición, con lo cual código de dibujo de pincel escrito en versiones derivadas de dicho ejemplo pueden ser incorporadas en SINCENTRO con facilidad.
 
 
 
