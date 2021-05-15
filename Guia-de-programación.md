@@ -1,0 +1,1 @@
+Los pinceles son el aspecto de este app que permite modificación dentro de la estructura existente para obtener trazos completamente distintos a los existentes. Los nuevos pinceles tienen que seguir un numero de 
