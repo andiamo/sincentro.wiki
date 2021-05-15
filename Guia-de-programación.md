@@ -38,3 +38,16 @@ function cargarPinceles() {
 ```
 
 Todo esto está en el archivo [Pinceles.js](https://github.com/codeanticode/sincentro/blob/main/snctr_web/Pinceles.js). Es decir que para implementar un nuevo pincel hay que escribir el código de la clase, y luego asegurarse de que un instancia de dicha clase sea agregada a la lista de pinceles. Esto último tiene que hacerse en el la función [cargarPinceles](https://github.com/codeanticode/sincentro/blob/main/snctr_web/Pinceles.js#L4). Sin embargo el código de la clase puede estar en otro archivo, lo único de lo que hay que prestar atención en ese caso es de agregar el archivo con el código dentro del [index.html](https://github.com/codeanticode/sincentro/blob/main/snctr_web/index.html) para que sea cargado por el navegador web.
+
+## Pintando un pincel
+
+La parte mas importante del código de un pincel es la funcion pintar(), que siempre tiene que recibir los mismos argumentos, la lista de toques, el color, y el escala de tamaño:
+
+```
+pintar: function(toques, tinta, escala) {
+}
+```
+
+La lista de toques contiene todos los puntos del trazo que hay que dibujar en un momento de tiempo específico (que pueden ser solamente algunos de los toques debido a la animación de repetición). Cada elemento de la lista de toques es un [objeto de toque](https://github.com/codeanticode/sincentro/blob/main/snctr_web/Trazos.js#L195) que contiene las coordenadas (x, y) del toque, la presión p, el tiempo t en milisegundos cuando el toque fue creado, y variables primero y ultimo que indican si el toque está ubicado al comienzo de un tramo contiguo de un trazo, o al final (ya que un trazo puede estar compuesto por distintos tramos). Con esta información, cualquier algoritmo de dibujo puede ser implementado para representar la información del trazo.
+
+
