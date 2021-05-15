@@ -10,11 +10,13 @@ Alguns funciones básicas estan asignadas de manera predefinida a ciertas teclas
 
 ## Capas
 
-SINCENTRO organiza los trazos en capas diferentes (por defecto son 9 pero este número puede modificarse en el código para tener mas o menos capas, en el archivo [Parametros.js](https://github.com/codeanticode/sincentro/blob/main/snctr_web/Parametros.js)). Las capas se pueden seleccionar con las teclas numerales de 1 a 9, este mapeo se puede configurar cambiando los valores en la lista [teclasSeleccionUnaCapa](https://github.com/codeanticode/sincentro/blob/main/snctr_web/Estado.js#L9). 
+SINCENTRO organiza los trazos en capas diferentes (por defecto son 9 pero este número puede modificarse en el código para tener mas o menos capas, en el archivo [Parametros.js](https://github.com/codeanticode/sincentro/blob/main/snctr_web/Parametros.js)). Las capas se pueden seleccionar con las teclas numerales de 1 a 9, este mapeo se puede configurar cambiando los valores en la lista [teclasSeleccionUnaCapa](https://github.com/codeanticode/sincentro/blob/main/snctr_web/Estado.js#L9).
+
+Una capa puede ser ocultada temporariamente, esto se logra presionando una de las teclas en la lista [teclasOcultarUnaCapa](https://github.com/codeanticode/sincentro/blob/main/snctr_web/Estado.js#L12) para ocultar la capa correspondiente. Para mostrar la capa, hay que presionar la tecla de selección correspondiente.
 
 ## Pinceles
 
-
+Dependiendo de cuantos pinceles estén implementados en el código y como este configurado su mapeo de teclado, se los podrá acceder con una o varias teclas. Para cada pincel, las teclas que permiten seleccionarlo estan especificadas cuando se construye el objeto del pincel, en la función [cargarPinceles](https://github.com/codeanticode/sincentro/blob/main/snctr_web/Pinceles.js#L4).
 
 ## Colores de pincel
 
