@@ -7,4 +7,4 @@ SINCENTRO intenta ser al mismo tiempo minimal en cuanto a la implementación y e
 Las siguientes páginas en la Wiki se enfocan en la version web de SINCENTRO, pero se pueden aplicar al prototipo en Processing.
 
 * [Guia de uso](Guia-de-uso)
-* [Guia de programación](Guia-de-programacion)
+* [Guia de programación](Guia-de-programación)
