@@ -4,7 +4,7 @@ Alguns funciones básicas estan asignadas de manera predefinida a ciertas teclas
 
 * Barra espaciadora: activa/desactiva la repetición de los trazos
 * Teclas de borrado y retroceso: elimina todos los trazos en la capa seleccionada
-* Entrada o Retorno: activa/desactiva un texto de ayuda en la esquina superior izquierda de la pantalla que muestra el estado del app
+* Entrada o retorno: activa/desactiva un texto de ayuda en la esquina superior izquierda de la pantalla que muestra el estado del app
 * Flecha arriba/abajo: aumenta/disminuye el tamaño de los trazos (el efecto depende del tipo de pincel seleccionado)
 * Flecha izquierda/derecha: aumenta/disminuye la transparencia de los trazos (el efecto depende del tipo de pincel seleccionado)
 
