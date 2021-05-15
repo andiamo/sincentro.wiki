@@ -41,13 +41,61 @@ Todo esto está en el archivo [Pinceles.js](https://github.com/codeanticode/sinc
 
 ## Pintando un pincel
 
-La parte mas importante del código de un pincel es la funcion pintar(), que siempre tiene que recibir los mismos argumentos, la lista de toques, el color, y el escala de tamaño:
+La parte mas importante del código de un pincel es la funcion pintar(), que siempre tiene que recibir los mismos argumentos, la lista de toques, el color de tinta, y el escala de tamaño:
 
 ```
 pintar: function(toques, tinta, escala) {
 }
 ```
 
-La lista de toques contiene todos los puntos del trazo que hay que dibujar en un momento de tiempo específico (que pueden ser solamente algunos de los toques debido a la animación de repetición). Cada elemento de la lista de toques es un [objeto de toque](https://github.com/codeanticode/sincentro/blob/main/snctr_web/Trazos.js#L195) que contiene las coordenadas (x, y) del toque, la presión p, el tiempo t en milisegundos cuando el toque fue creado, y variables primero y ultimo que indican si el toque está ubicado al comienzo de un tramo contiguo de un trazo, o al final (ya que un trazo puede estar compuesto por distintos tramos). Con esta información, cualquier algoritmo de dibujo puede ser implementado para representar la información del trazo.
+La lista de toques contiene todos los puntos del trazo que hay que dibujar en un momento de tiempo específico (que pueden ser solamente algunos de los toques debido a la animación de repetición). Cada elemento de la lista de toques es un [objeto de toque](https://github.com/codeanticode/sincentro/blob/main/snctr_web/Trazos.js#L195) que contiene las coordenadas (x, y) del toque, la presión p, el tiempo t en milisegundos cuando el toque fue creado, y variables primero y ultimo que indican si el toque está ubicado al comienzo de un tramo contiguo de un trazo, o al final (ya que un trazo puede estar compuesto por distintos tramos). Con esta información, cualquier algoritmo de dibujo puede ser implementado para representar la información del trazo. En el ejemplo anterior:
+
+```
+pintar: function(toques, tinta, escala) {
+  stroke(tinta);
+  strokeWeight(escala);
+  let ptoque = null;
+  for (let toque of toques) {
+    if (distintos(ptoque, toque) && !toque.primero) {        
+      line(ptoque.x, ptoque.y, toque.x, toque.y);      
+    }
+    ptoque = toque;
+  }
+}
+```
+
+el trazo es dibujado con una secuencia de líneas entre un toque y el siguiente, aplicando la tinta y la escala como los parámetros de stroke. La función distintos() es una utilidad que devuelve verdadero cuando el toque previo no es null, y los valores x o y entre el previo y el siguiente son diferentes. Esto evita dibujar toques repetidos.
+
+Es importante tener en cuenta que SINCENTRO genera una nueva instancia de la clase de pincel seleccionada para cada trazo, esto permite definir variables de dibujo dentro del pincel que son unicas a cada trazo. Por ejemplo, en el siguiente pincel:
+
+```
+var PincelAnimado = function(indice, nombre, teclas) { 
+  this.indice = indice;
+  this.nombre = nombre;
+  this.teclas = teclas;
+  this.offset = random(10);
+}
+  
+PincelAnimado.prototype = {  
+  nuevoPincel: function() {
+    return new PincelAnimado(this.indice, this.nombre, this.teclas);
+  },
+  
+  pintar: function(toques, tinta, escala) {
+    if (0 < toques.length) {
+      noStroke();
+      fill(tinta);      
+      let toque = toques[toques.length - 1];
+      let r = 20 * escala * noise(this.offset + millis() / 2500.0);
+      ellipse(toque.x, toque.y, r, r);      
+    }
+  }
+}
+```
+
+hay una variable llamada offset que se inicializa con un valor random entre 0 y 10. Este offset se usa para generar variabilidad en la animacion del tamaño del círculo que se usa para dibujar el último toque del trazo. Como cada trazo tiene su propio pincel, el valor de offset es diferente para cada trazo, con los círculos son animados con desfasaje para evitar una animación uniforme.
+
+
+
 
 
