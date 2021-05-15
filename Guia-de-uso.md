@@ -10,4 +10,14 @@ Alguns funciones básicas estan asignadas de manera predefinida a ciertas teclas
 
 ## Capas
 
-SINCENTRO organiza los trazos en capas diferentes (por defecto son 9 pero este número puede modificarse en el código para tener mas o menos capas, en el archivo [Parametros.js](https://github.com/codeanticode/sincentro/blob/main/snctr_web/Parametros.js))
+SINCENTRO organiza los trazos en capas diferentes (por defecto son 9 pero este número puede modificarse en el código para tener mas o menos capas, en el archivo [Parametros.js](https://github.com/codeanticode/sincentro/blob/main/snctr_web/Parametros.js)). Las capas se pueden seleccionar con las teclas numerales de 1 a 9, este mapeo se puede configurar cambiando los valores en la lista [teclasSeleccionUnaCapa](https://github.com/codeanticode/sincentro/blob/main/snctr_web/Estado.js#L9). 
+
+## Pinceles
+
+
+
+## Colores de pincel
+
+
+## Colores de fondo
+
