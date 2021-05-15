@@ -24,3 +24,7 @@ Dependiendo de cuantos pinceles estén implementados en el código y como este c
 
 Los colores que se aplian para cada pincel y el lienzo de fondo de la pantalla estan configurados en el archivo [Colores.js](https://github.com/codeanticode/sincentro/blob/main/snctr_web/Colores.js). En la función [cargarPinceles](https://github.com/codeanticode/sincentro/blob/main/snctr_web/Colores.js#L17) se puede ver que el color de cada pincel se expresa en el formato de [valor hexadecimal](https://www.w3schools.com/colors/colors_hexadecimal.asp) que es utilizado comunmente en la web. Nuevos colores pueden ser incorporados en el código simplemente con el agregado de un nuevo objeto representando el color deseado.
 
+## Opciones más avanzadas
+
+* Trazos discontínuos: Un trazo puede estar conformado por un número de segmentos separados pero que son animados en el orden en el que fueron creados. Para definir un trazo con mútiples segmentos, primero hay que presionar la tecla ~ o ` (configurable [aquí](https://github.com/codeanticode/sincentro/blob/main/snctr_web/Estado.js#L7)), ingresar todos los segmentos hasta el penúltimo, presionar la misma tecla nuevamente y entonces ingresar el útimo segmento.
+* Trazos efímeros: Si se mantiene la tecla SHIFT presionda durante el dibujo de un trazo, el mismo desaparecerá una vez que ha sido concluido. 
