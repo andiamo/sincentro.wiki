@@ -26,5 +26,5 @@ Los colores que se aplian para cada pincel y el lienzo de fondo de la pantalla e
 
 ## Opciones más avanzadas
 
-* Trazos discontínuos: Un trazo puede estar conformado por un número de segmentos separados pero que son animados en el orden en el que fueron creados. Para definir un trazo con mútiples segmentos, primero hay que presionar la tecla ~ o ` (configurable [aquí](https://github.com/codeanticode/sincentro/blob/main/snctr_web/Estado.js#L7)), ingresar todos los segmentos hasta el penúltimo, presionar la misma tecla nuevamente y entonces ingresar el útimo segmento.
+* Trazos discontínuos: Un trazo puede estar conformado por un número de segmentos separados pero que son animados en el orden en el que fueron creados. Para definir un trazo con mútiples segmentos, primero hay que presionar la tecla TAB, ingresar todos los segmentos en la secuencia, y presionar TAB nuevamente.
 * Trazos efímeros: Si se mantiene la tecla SHIFT presionda durante el dibujo de un trazo, el mismo desaparecerá una vez que ha sido concluido. 
